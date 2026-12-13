@@ -1,7 +1,7 @@
 # Test fixture: the module called with a virtual network and DNS zones whose ids are not known until
 # apply, as when the stack makes them alongside the scope. terraform_data's id is one such value.
 terraform {
-  required_version = ">= 1.9.0, < 2.0.0"
+  required_version = ">= 1.17.0, < 2.0.0"
 
   required_providers {
     azurerm = {
