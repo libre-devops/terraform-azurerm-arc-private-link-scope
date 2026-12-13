@@ -1,0 +1,25 @@
+# Provider arguments and blocks this module deliberately does not expose.
+#
+# `just schema-coverage` (and CI) compares every resource in the module with the provider schema and
+# fails on any argument or block the module does not set, any deprecated or removed one it still
+# sets, and a missing timeouts block. A gap left on purpose is listed here with the reason, so the
+# decision is reviewed in the pull request. path is the resource type, then the argument or block,
+# with nested blocks separated by dots. An entry that no longer matches a gap fails the check too.
+#
+# Example:
+#
+# exclusions:
+#   - path: azurerm_virtual_network.subnet
+#     reason: >-
+#       Subnets are azurerm_subnet resources; setting the inline argument as well would make the two
+#       fight over the same subnets.
+
+exclusions:
+  - path: azurerm_private_endpoint.private_service_connection.private_connection_resource_alias
+    reason: >-
+      The endpoint connects to the scope the module makes, by the scope's id. An alias names a private
+      link service, which an Arc private link scope is not.
+  - path: azurerm_private_endpoint.private_service_connection.request_message
+    reason: >-
+      A request message goes only with a manual connection, which waits for the resource's owner to
+      approve it. The module makes the scope itself, so the connection is never manual.
